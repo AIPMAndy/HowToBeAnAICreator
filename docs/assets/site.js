@@ -20,7 +20,17 @@ function save(){
 function hydrate(){const valid=new Set(state.cards.map(c=>c.id));state.done=Object.fromEntries(Object.entries(state.done).filter(([k,v])=>valid.has(k)&&v===true));const dayset=new Set(state.days.map(d=>d.id));state.dayDone=Object.fromEntries(Object.entries(state.dayDone).filter(([k,v])=>dayset.has(k)&&v===true));save()}
 function upd(){const n=state.cards.filter(c=>state.done[c.id]).length;$('#progressCount').textContent=`${n} / ${state.cards.length}`;$('#progressBar').style.width=(state.cards.length?n/state.cards.length*100:0)+'%';$('#dayProgress').textContent=`${state.days.filter(d=>state.dayDone[d.id]).length} / ${state.days.length} 天已完成`}
 function filtered(){let q=state.query.toLocaleLowerCase().trim();return state.cards.filter(c=>(!state.category||c.category===state.category)&&(!state.priority||c.priority===state.priority)&&(!state.undone||!state.done[c.id])&&(!q||[c.id,c.title,c.category,c.output,c.pitfall,c.cost,c.evidence,c.example||'',c.if_blocked||'',...c.steps].join(' ').toLocaleLowerCase().includes(q)))}
-function renderCards(){const arr=filtered();$('#resultCount').textContent=`找到 ${arr.length} 条操作卡 · 每条都有步骤、交付物和避坑提示`;$('#empty').hidden=arr.length!==0;
+function showCount(cn,en){
+  resultCount.replaceChildren();
+  for(const [name,lang,value] of [['cn','zh-CN',cn],['en','en',en]]){
+    const text=document.createElement('span');
+    text.className=name;
+    text.lang=lang;
+    text.textContent=value;
+    resultCount.append(text);
+  }
+}
+function renderCards(){const arr=filtered();showCount(`找到 ${arr.length} 条操作卡 · 每条都有步骤、交付物和避坑提示`,`Showing ${arr.length} of ${state.cards.length} practice cards`);$('#empty').hidden=arr.length!==0;
  $('#cards').innerHTML=arr.map(c=>`<article class="entry" id="card-${esc(c.id)}"><div class="entry-top"><span class="entry-num">${esc(c.id)} · ${esc(c.category)}</span><span class="entry-time">约 ${esc(c.minutes)} 分钟</span></div><h3>${esc(c.title)}</h3><h4>照着操作</h4><ol>${c.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="entry-output"><b>验收交付</b>${esc(c.output)}</div>${c.example?`<div class="entry-example"><b>实际例子</b>${esc(c.example)}</div>`:''}${c.if_blocked?`<div class="entry-blocked"><b>卡住时</b>${esc(c.if_blocked)}</div>`:''}<p class="entry-pitfall">⚠️ ${esc(c.pitfall)}</p><div class="entry-meta">优先级：${c.priority==='高'?'先做':'进阶'} · 依据：${esc(c.evidence)} · 成本：${esc(c.cost)}</div>${c.sources?.length?`<div class="entry-links">${c.sources.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">一手来源 ${i+1} ↗</a>`).join('')}</div>`:''}<div class="entry-actions"><label class="done-label"><input type="checkbox" data-id="${esc(c.id)}" ${state.done[c.id]?'checked':''}><span>${state.done[c.id]?'已完成':'标记完成'}</span></label><button class="copy-btn" type="button" data-copy="${esc(c.id)}">复制操作卡</button></div></article>`).join('');upd()}
 function renderDays(){const list=state.days.filter(d=>!state.dayUndone||!state.dayDone[d.id]);$('#dayGrid').innerHTML=list.map(d=>`<article class="day-card ${state.dayDone[d.id]?'is-done':''}"><label><input type="checkbox" data-day="${esc(d.id)}" ${state.dayDone[d.id]?'checked':''}><strong><b>${esc(d.id)}</b>${esc(d.task)}</strong></label><p>验收：${esc(d.output)}</p></article>`).join('');upd()}
 function category(cat){state.category=cat;$('#category').value=cat;[...$('#pills').children].forEach(x=>x.classList.toggle('active',x.dataset.category===cat));renderCards()}
@@ -42,7 +52,34 @@ function init(){const categories=[...new Set(state.cards.map(c=>c.category))];$(
  if(location.hash.startsWith('#card-')){const id=decodeURIComponent(location.hash.slice(6));const c=state.cards.find(x=>x.id===id);if(c){state.query='';state.priority='';state.undone=false;state.category='';renderCards();requestAnimationFrame(()=>document.getElementById('card-'+id)?.scrollIntoView({block:'center'}))}}
 }
 async function loadJson(path,embedded){const script=$(embedded);if(script)return JSON.parse(script.textContent);const r=await fetch(path);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-async function start(){load();try{[state.cards,state.days]=await Promise.all([loadJson('data/cards.json','#embedded-data'),loadJson('data/tasks.json','#embedded-tasks')]);if(!Array.isArray(state.cards)||!Array.isArray(state.days))throw Error('数据格式错误');hydrate();init()}catch(err){$('#resultCount').textContent='加载操作卡失败：'+err.message+'。可改用离线单文件版本。';console.error(err)}}
+const retry=$('#retry-cards');
+const resultCount=$('#resultCount');
+const filters=['#search','#category','#priority','#clear','#unfinishedOnly','#daysUnfinished'].map($);
+async function start(){
+  const retrying=document.activeElement===retry;
+  if(retrying)resultCount.focus({preventScroll:true});
+  $('#load-options').hidden=true;
+  $('#cards').setAttribute('aria-busy','true');
+  filters.forEach(el=>el.disabled=true);
+  showCount('正在加载操作卡…','Loading practice cards…');
+  try{
+    [state.cards,state.days]=await Promise.all([loadJson('data/cards.json','#embedded-data'),loadJson('data/tasks.json','#embedded-tasks')]);
+    if(!Array.isArray(state.cards)||!Array.isArray(state.days)||!state.cards.length)throw Error('Invalid card data');
+  }catch{
+    showCount('操作卡暂时无法加载。可以重试，或打开离线版继续阅读。','Could not load the practice cards. Retry or open the offline edition.');
+    $('#load-options').hidden=false;
+    if(retrying)retry.focus();
+    return;
+  }finally{
+    $('#cards').setAttribute('aria-busy','false');
+  }
+  filters.forEach(el=>el.disabled=false);
+  hydrate();
+  init();
+  if(retrying)$('#search').focus();
+}
+retry.addEventListener('click',start);
+load();
 $('#copyWechat').addEventListener('click',async()=>{const id=$('#wechatId').textContent;const ok=await copy(id,false);$('#contactStatus').textContent=ok?'微信号 '+id+' 已复制':'请手动复制微信号：'+id;$('#copyWechat').focus({preventScroll:true})});
 start();
 })();
