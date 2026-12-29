@@ -21,9 +21,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.i
 .consultation-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 10px}.consultation h2{font-size:24px;line-height:1.4;margin:0 0 12px}.consultation p{font-size:14px;line-height:1.85;color:#536277}.consultation .consultation-label,.consultation .consultation-note,.consultation-status{font-size:12px}.consultation-note{margin-bottom:0}.consultation-contact strong{color:var(--ink);font-size:20px;user-select:all}.consultation-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.consultation-actions a{font-size:13px;font-weight:700;color:var(--blue)}.consultation-status{min-height:22px;margin:6px 0 0}.footer a:hover{text-decoration:underline}
 @media(max-width:980px){.nav-links{gap:18px}}
 @media(max-width:650px){.nav{height:auto;min-height:61px;flex-wrap:wrap;gap:12px;padding:12px 18px}.nav-links{width:100%;justify-content:space-between;gap:8px;font-size:12px}.nav-links a{white-space:nowrap}.consultation{width:calc(100% - 42px);padding:22px;grid-template-columns:1fr;gap:16px;margin-top:32px}.consultation h2{font-size:22px}.consultation-actions .tool-btn{flex:0 1 auto}}
-</style><meta property="og:locale:alternate" content="en_US">
+</style><link rel="help" type="text/markdown" href="https://aipmandy.github.io/HowToBeAnAICreator/practice-example.md" title="练习示例与来源 / Worked example and sources">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image:alt" content="AI 创作练习册 · 把这次实测拍成一条视频">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "AI 创作练习册", "alternateName": "AI Creator Workbook · Fact-check your first demo", "url": "https://aipmandy.github.io/HowToBeAnAICreator/", "inLanguage": ["zh-CN", "en"], "isAccessibleForFree": true, "learningResourceType": "Interactive tutorial", "author": {"@type": "Person", "name": "Andy", "url": "https://metaver.vip/"}, "image": "https://aipmandy.github.io/HowToBeAnAICreator/assets/practice-card.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "AI 创作练习册", "alternateName": "AI Creator Workbook · Fact-check your first demo", "url": "https://aipmandy.github.io/HowToBeAnAICreator/", "inLanguage": ["zh-CN", "en"], "isAccessibleForFree": true, "learningResourceType": "Interactive tutorial", "author": {"@type": "Person", "name": "Andy", "url": "https://metaver.vip/"}, "image": "https://aipmandy.github.io/HowToBeAnAICreator/assets/practice-card.png", "hasPart": {"@type": "WebPageElement", "@id": "https://aipmandy.github.io/HowToBeAnAICreator/#worked-example", "url": "https://aipmandy.github.io/HowToBeAnAICreator/#worked-example", "name": "AI 把“协助”改成“带领”，这段简历可以发布吗？", "alternateName": "Can a résumé edit turn “helped” into “led”?", "description": "原文只能证明协助发布活动。负责人身份、团队人数和转化率都要另有证据，不能从“协助”推断。", "inLanguage": ["zh-CN", "en"], "citation": ["https://aipmandy.github.io/HowToBeAnAICreator/examples.html", "https://github.com/AIPMAndy/HowToBeAnAICreator/blob/c33abf16a1c4b41249c9216a69201721e9956faa/examples/ai-resume-walkthrough.md", "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"], "encoding": [{"@type": "MediaObject", "contentUrl": "https://aipmandy.github.io/HowToBeAnAICreator/practice-example.md", "encodingFormat": "text/markdown"}, {"@type": "MediaObject", "contentUrl": "https://aipmandy.github.io/HowToBeAnAICreator/practice-example.json", "encodingFormat": "application/json"}]}}</script>
 <script>
 (() => {
   const lang = new URLSearchParams(location.search).get('lang');
@@ -234,6 +235,90 @@ html{scroll-padding-top:74px!important}
 .desk .proof-pad summary{display:flex;align-items:center}
 .desk .proof-pad details[open] summary:after{margin-left:6px}.desk .proof-pad summary:after{margin-left:6px}
 
+
+/* Keep each exercise's existing paper, type and ink for its take-away. */
+.desk #take-plan,#practice-outcome :is(button,summary,a){display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 16px;border:1px solid var(--practice-rule);border-radius:var(--practice-corner);font:650 15px/1.4 var(--practice-textface);color:var(--practice-ink);background:transparent;letter-spacing:normal;text-transform:none;box-shadow:none;cursor:pointer;text-decoration:none;width:auto;max-width:100%;height:auto;margin:0;text-align:center}
+.desk #take-plan::after{content:"";display:block;width:7px;height:7px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:2px}
+.desk .act-row:has(> .go) #take-plan,#practice-outcome :is(#plan-save,#plan-prepare){color:var(--practice-on-action);background:var(--practice-action);border-color:var(--practice-action)}
+.desk .act-row:has(#take-plan) .go{background:none;box-shadow:none;color:var(--practice-action);padding:5px 0}
+.desk #take-plan:hover,#practice-outcome :is(button,a,summary):hover{text-decoration:underline;text-underline-offset:4px}
+.desk #plan-arrival{width:fit-content;color:var(--practice-action);font:600 14px/1.5 var(--practice-textface);margin-top:12px}
+.desk .day-actions #take-plan{display:flex;width:100%;margin:8px 0}
+.desk .act-row:has(#take-plan){gap:8px 20px}
+html:has(#practice-outcome[open]){overflow:hidden}
+#practice-outcome,#practice-outcome *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#practice-outcome{position:fixed;inset:0;width:min(604px,calc(100vw - 28px));max-width:none;height:fit-content;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:0;margin:auto;border:1px solid var(--practice-rule);background:var(--practice-sheet);color:var(--practice-ink);border-radius:max(10px,var(--practice-corner));box-shadow:0 20px 80px #02091144;overflow-y:auto;overscroll-behavior:contain;scroll-padding:68px 0 20px;letter-spacing:normal;font:16px/1.55 var(--practice-textface);text-align:left;--pad:clamp(17px,4vw,32px)}
+#practice-outcome::backdrop{background:#060d1aa3}
+#practice-outcome :is(.plan-top,.plan-end,.plan-actions){display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#practice-outcome .plan-top{position:sticky;inset:0 0 auto;z-index:1;background:var(--practice-sheet);padding:6px calc(var(--pad) - 10px) 6px var(--pad);border-bottom:1px solid var(--practice-rule);font:650 13px/1.4 var(--practice-code);color:var(--practice-action)}
+#practice-outcome .plan-top span{flex:1}
+#practice-outcome #plan-close{padding:0;width:44px;min-height:44px;border:0}
+#practice-outcome .plan-body{padding:20px var(--pad) 14px}
+#practice-outcome :is(h2,dl,dt,dd,p,label,details,form){position:static;max-width:none;width:auto;margin:0;padding:0;border:0;box-shadow:none;color:inherit;background:none;font:inherit;text-align:left;letter-spacing:inherit}
+#practice-outcome h2{font:var(--practice-weight,760) clamp(28px,5vw,38px)/1.14 var(--practice-display);letter-spacing:-.035em}
+#practice-outcome :is(h2,summary)::before,#practice-outcome :is(h2,a,button)::after{display:none}
+#practice-outcome dl{display:grid;grid-template-columns:minmax(90px,29%) minmax(0,1fr);margin:20px 0 0;border-top:1px solid var(--practice-rule)}
+#practice-outcome :is(dt,dd){border-bottom:1px solid var(--practice-rule);padding:11px 0;white-space:pre-line}
+#practice-outcome dt{font-weight:650;color:var(--practice-action);padding-right:14px}
+#practice-outcome #plan-tip{margin:16px 0;color:var(--practice-soft);font-size:15px}
+#practice-outcome label{display:block;font-weight:620;font-size:15px;margin:15px 0 5px}
+#practice-outcome :is(textarea,select){appearance:auto;display:block;width:100%;margin:0;padding:10px 12px;border:1px solid var(--practice-soft);border-radius:var(--practice-corner);font:400 16px/1.5 var(--practice-textface);background:var(--practice-sheet);color:var(--practice-ink);min-height:46px;box-shadow:none;scroll-margin:12px}
+#practice-outcome textarea::placeholder{color:var(--practice-soft);opacity:1}
+#practice-outcome textarea[aria-invalid=true]{border:2px solid var(--practice-action)}
+#practice-outcome .plan-actions{margin:16px 0 0}
+#practice-outcome .plan-actions button{flex:1 1 170px}
+#practice-outcome .plan-fine{font:400 14px/1.5 var(--practice-textface);color:var(--practice-soft);margin:12px 0}
+#practice-outcome #plan-help{border-block:1px solid var(--practice-rule);margin-top:16px;scroll-margin-top:10px}
+#practice-outcome #plan-help summary{display:flex;justify-content:space-between;list-style:none;min-height:54px;padding:10px 0;border:none;text-align:left;width:100%}
+#practice-outcome summary::-webkit-details-marker{display:none}
+#practice-outcome summary::after{content:"+";font:500 22px/1 var(--practice-code);color:var(--practice-action)}
+#practice-outcome [open] summary::after{content:"−"}
+#practice-outcome :is(a,#plan-back){text-decoration:underline;text-underline-offset:4px;border:0;padding:4px 0;color:var(--practice-action)}
+#practice-outcome #plan-instructions{margin:8px 0 10px}
+#practice-outcome #plan-help[open]{padding-bottom:16px}
+#practice-outcome [role=status]:not(:empty){color:var(--practice-action);font-weight:650;font-size:15px;margin:12px 0}
+#practice-outcome .plan-end{padding-top:6px}
+@media(max-width:560px){
+ .desk #take-plan,.desk .act-row:has(#take-plan) .go{font-size:14px}
+ .desk .act-row:has(#take-plan){gap:6px 14px}
+ .desk #take-plan{padding:10px 12px}
+ #practice-outcome{width:calc(100% - 16px);max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ #practice-outcome .plan-body{padding-top:16px}
+ #practice-outcome dl{display:block;margin-top:14px}
+ #practice-outcome dt{border:none;padding:10px 0 3px;font-size:14px}
+ #practice-outcome dd{padding:0 0 10px}
+ #practice-outcome .plan-actions button{padding-inline:8px;font-size:14px;flex-basis:120px}
+}
+
+#practice-outcome textarea{resize:vertical;height:auto;white-space:pre-wrap}
+
+/* The worked answer remains readable with scripts disabled. */
+.pathway #worked-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:24px 5%;margin:34px 0 0;padding:28px 0 0;border-top:1px solid var(--practice-rule);scroll-margin-top:16px;text-align:left;color:var(--practice-ink);background:transparent;max-width:none;letter-spacing:normal}
+.pathway #worked-example h3{padding:0;margin:10px 0 12px;font:700 clamp(22px,2.1vw,32px)/1.32 var(--practice-display);text-wrap:balance;letter-spacing:-.025em;color:inherit}
+.pathway #worked-example :is(p,dl,dt,dd){margin:0;padding:0;font:400 16px/1.65 var(--practice-textface);text-align:left;background:none;letter-spacing:normal;color:inherit;max-width:none;border:none}
+.pathway #worked-example .worked-kind{display:inline-block;font:650 13px/1.5 var(--practice-code);color:var(--practice-action)}
+.pathway #worked-example :is(.worked-note,dd){color:var(--practice-soft);font-size:15px}
+.pathway #worked-example .worked-note{margin-top:10px}
+.pathway #worked-example dl{display:grid;grid-template-columns:minmax(4.5em,max-content) 1fr;gap:10px 15px;align-content:start}
+.pathway #worked-example dt{color:var(--practice-action);font-weight:650;font-size:15px}
+.pathway #worked-example a{display:inline-flex;align-items:center;gap:5px;color:var(--practice-action);font:600 14px/1.45 var(--practice-textface);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:5px 0;max-width:100%;max-inline-size:100%;white-space:normal;text-align:left}
+.pathway #worked-example a:hover{text-decoration-thickness:2px}
+.pathway #worked-example .worked-links{display:flex;align-items:center;gap:0 18px;flex-wrap:wrap;margin-top:7px}
+.pathway #worked-example .worked-action{margin-top:8px;font-size:16px}
+.pathway #worked-example .worked-foot{grid-column:1/-1;border-top:1px solid var(--practice-rule);padding-top:10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 24px;justify-content:space-between}
+.pathway #worked-example .worked-foot p{font-size:14px;color:var(--practice-soft)}
+.pathway #worked-example .worked-foot .worked-links{margin:0}
+@media(max-width:820px){
+ .pathway #worked-example{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px;padding-top:20px}
+ .pathway #worked-example :is(dd,dt){font-size:15px}
+ .pathway #worked-example dl{gap:10px 12px}
+ .pathway #worked-example .worked-foot{display:block}
+}
+@media(max-width:470px){
+ .pathway #worked-example dl{display:block}
+ .pathway #worked-example dt{margin-top:12px}
+ .pathway #worked-example .worked-links{gap:0 14px}
+}
 </style>
 </head>
 <body>
@@ -263,7 +348,16 @@ html{scroll-padding-top:74px!important}
  <ol class="routes-list"><li><h3><span class="folio" aria-hidden="true">01</span><span class="cn" lang="zh-CN">给观众原材料</span><span class="en" lang="en">Show the source</span></h3><p><span class="cn" lang="zh-CN">用两秒把原句放大。问观众哪一项工作每天都做，让他们带着问题看下去。</span><span class="en" lang="en">Zoom in for two seconds. Ask which task happened every day so viewers have something specific to check.</span></p><a class="" href="https://aipmandy.github.io/HowToBeAnAICreator/topic-lab.html"><span class="cn" lang="zh-CN">找选题</span><span class="en" lang="en">Topic lab <small lang="zh-CN">中文</small></span><span aria-hidden="true">↗</span></a></li>
 <li><h3><span class="folio" aria-hidden="true">02</span><span class="cn" lang="zh-CN">让错误看得见</span><span class="en" lang="en">Reveal the mistake</span></h3><p><span class="cn" lang="zh-CN">录下提示词和生成过程。停在改稿 B，把找不到依据的数字圈出来，标明是教学示例。</span><span class="en" lang="en">Record the instruction and output. Freeze on draft B, circle the invented figures and label it as a teaching example.</span></p><a class="" href="#first-example"><span class="cn" lang="zh-CN">查看五个镜头</span><span class="en" lang="en">Full storyboard <small lang="zh-CN">中文</small></span><span aria-hidden="true">↗</span></a></li>
 <li><h3><span class="folio" aria-hidden="true">03</span><span class="cn" lang="zh-CN">留一个复现办法</span><span class="en" lang="en">Make it repeatable</span></h3><p><span class="cn" lang="zh-CN">结尾并排放原文和修订版。给出一句观众可以照用的要求，改稿后逐项列出仍需核实的事实。</span><span class="en" lang="en">End on a side-by-side comparison. Ask viewers to try this instruction “List every fact that still needs verification after editing.”</span></p><a class="" href="#playbook"><span class="cn" lang="zh-CN">打开操作卡</span><span class="en" lang="en">Practice cards <small lang="zh-CN">中文</small></span><span aria-hidden="true">↗</span></a></li></ol>
- <details class="resource-index" id="guide-map">
+ <section id="worked-example">
+<div><span class="worked-kind"><span class="cn" lang="zh-CN">简历改稿 · 教学示例</span><span class="en" lang="en">Résumé review · Worked example</span></span>
+<h3 id="worked-title"><span class="cn" lang="zh-CN">AI 把“协助”改成“带领”，这段简历可以发布吗？</span><span class="en" lang="en">Can a résumé edit turn “helped” into “led”?</span></h3>
+<p class="worked-answer"><span class="cn" lang="zh-CN">原文只能证明协助发布活动。负责人身份、团队人数和转化率都要另有证据，不能从“协助”推断。</span><span class="en" lang="en">The source supports helping with events. Leadership, team size and conversion lifts each need independent evidence.</span></p>
+<a href="#exercise" class="worked-action" data-practice-case="2"><span class="cn" lang="zh-CN">核对改稿 B</span><span class="en" lang="en">Review Draft B</span><span aria-hidden="true">↑</span></a></div>
+<div><dl><dt><span class="cn" lang="zh-CN">怎么做</span><span class="en" lang="en">Try it</span></dt><dd><span class="cn" lang="zh-CN">打开改稿 B。虚构原句写的是整理用户反馈、协助活动发布、每天维护问题清单。比对“带领十万人的社群，转化率提升 40%”。</span><span class="en" lang="en">Open Draft B. The fictional source mentions feedback, event support and a daily issue log. Check the claims of leadership, a 100,000-person community and a 40% lift.</span></dd><dt><span class="cn" lang="zh-CN">核对结果</span><span class="en" lang="en">Result</span></dt><dd><span class="cn" lang="zh-CN">三处都缺证据。可写成“整理用户反馈，协助发布活动，每天维护问题清单”。</span><span class="en" lang="en">All three claims lack evidence. Keep the feedback work, event support and daily issue log.</span></dd><dt><span class="cn" lang="zh-CN">常见误区</span><span class="en" lang="en">Limits</span></dt><dd><span class="cn" lang="zh-CN">“每天”仅修饰维护清单。频率落在别的动作上也要改回。</span><span class="en" lang="en">Daily applies only to the issue log. Restore the qualifier if it moved to another action.</span></dd><dt><span class="cn" lang="zh-CN">下一步</span><span class="en" lang="en">Next</span></dt><dd><span class="cn" lang="zh-CN">对照拍摄示例，先给观众看原句，再逐项揭晓改动。</span><span class="en" lang="en">Use the filming walkthrough to show the source before revealing each edit.</span></dd></dl><div class="worked-links"><a href="#first-example"><span class="cn" lang="zh-CN">简历跟拍示例</span><span class="en" lang="en">Filming walkthrough</span></a><a href="https://github.com/AIPMAndy/HowToBeAnAICreator/blob/c33abf16a1c4b41249c9216a69201721e9956faa/examples/ai-resume-walkthrough.md"><span class="cn" lang="zh-CN">示例原稿</span><span class="en" lang="en">Source notes</span></a><a href="https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"><span class="cn" lang="zh-CN">OpenAI 的核实建议</span><span class="en" lang="en">OpenAI on verification</span></a></div></div>
+<div class="worked-foot"><p><span class="cn" lang="zh-CN">教学演示。未核验真实用户需求、订单或回款。</span><span class="en" lang="en">Teaching example. No verified customer demand, order or payment.</span></p>
+<div class="worked-links"><a href="https://aipmandy.github.io/HowToBeAnAICreator/llms.txt" type="text/plain"><span class="cn" lang="zh-CN">AI 导读</span><span class="en" lang="en">AI guide</span></a><a href="https://aipmandy.github.io/HowToBeAnAICreator/practice-example.md" type="text/markdown"><span class="cn" lang="zh-CN">示例原文</span><span class="en" lang="en">Example</span> · Markdown</a><a href="https://aipmandy.github.io/HowToBeAnAICreator/practice-example.json" type="application/json"><span class="cn" lang="zh-CN">输入与结果</span><span class="en" lang="en">Input and output</span> · JSON</a></div></div>
+</section>
+<details class="resource-index" id="guide-map">
   <summary><span class="cn" lang="zh-CN">全部教程与工具</span><span class="en" lang="en">Full handbook and tools in Chinese</span></summary>
   <div class="topic-map"><a href="#quickstart"><span class="cn" lang="zh-CN">第一条作品</span><span class="en" lang="en">Make a first post</span> <span aria-hidden="true">↗</span></a>
 <a href="#first-example"><span class="cn" lang="zh-CN">简历跟拍</span><span class="en" lang="en">Résumé demo</span> <span aria-hidden="true">↗</span></a>
@@ -562,6 +656,7 @@ start();
       status.textContent=notice;
       clearTimeout(toastTimeout);
       toastTimeout=setTimeout(()=>{status.textContent=''},2700);
+      return true;
     } catch {
       const field=dialog.querySelector('textarea');
       field.value=value;
@@ -596,6 +691,12 @@ start();
     update();
   }
   examples.forEach((el,i)=>el.addEventListener('click',()=>choose(i)));
+  // Switch the existing exercise in place. Keep notes, progress and drafts intact.
+  $('.worked-action')?.addEventListener('click',event=>{
+    if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+    const position=Number(event.currentTarget.dataset.practiceCase)-1;
+    if(examples[position])choose(position);
+  });
   function update() {
     $('.proof-head span').textContent='0'+(selected+1)+' / 03';
   }
@@ -647,6 +748,7 @@ start();
     showMenu(false);
     if(english()) $('#guide-map').open=true;
     choose(selected);
+    refreshPlan();
   }
   language.addEventListener('click',()=>{
     const next=english()?'zh':'en';
@@ -666,6 +768,235 @@ start();
     }
     localize();
   });
+  // Output stays in the current tab. Only a public example may be shared.
+  const refreshPlan = (() => {
+    const topic = {"brand": "AI Creator", "slug": "HowToBeAnAICreator", "heading": ["核查脚本", "Fact-check script"], "purpose": ["做一次能回溯到原文的 AI 演示", "Show what an AI edit changed"], "tip": ["录屏时并排展示原句和改稿。圈出动词、数字与时间限定词，让观众先判断，再公布核查结果。", "Record the two versions side by side. Highlight verbs, numbers and timing. Pause for a guess before the reveal."], "prompt": ["你会让观众先看哪里？", "Where should viewers look first?"], "hint": ["例如，“每天”到底修饰哪项工作？", "For example, which task was daily?"], "description": "Check three AI rewrites of a fictional résumé and save a fact-check script for your first tutorial.", "service": ["个人 AI+IP 陪跑", "Personal brand coaching"]};
+    const languageText = pair => t(...pair);
+    const desk = $('.desk');
+    const origin = query.get('via')==='practice'?'example':
+      query.get('utm_source')==='freekit'||/^https:\/\/aipmandy\.github\.io\/FreeKit\//i.test(document.referrer)?'freekit':
+      document.referrer?'referral':'direct';
+    // Session flags, never a profile or a network request. A draft is not a lead.
+    function mark(name) {
+      try {sessionStorage.setItem(langKey+':practice:'+origin+':'+name,'1')} catch {}
+    }
+    mark('view');
+    let changed=false;
+    function interacted() {
+      changed=true;
+      mark('practice_edit');
+    }
+    desk.addEventListener('input',interacted);
+    desk.addEventListener('click',e=>{
+      if(e.target.closest('[data-example],#week-task,summary'))interacted();
+    });
+    const take=document.createElement('button');
+    take.type='button';
+    take.id='take-plan';
+    take.setAttribute('aria-haspopup','dialog');
+    const row=$('.desk .act-row,.desk .flow-actions,.desk .day-actions');
+    const steps=row.querySelector('a[href="#field-notes"]');
+    if(steps)row.prepend(take);
+    else row.querySelector('a:last-of-type').before(take);
+    const arrival=document.createElement('p');
+    arrival.id='plan-arrival';
+    if(origin==='example')$('.desk .lede').after(arrival);
+    const plan=document.createElement('dialog');
+    plan.id='practice-outcome';
+    plan.setAttribute('aria-labelledby','plan-title');
+    // Constant markup only. All text, including edits, is inserted as text or field values.
+    plan.innerHTML=`
+      <div class="plan-top"><span></span><button type="button" id="plan-close" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+      <div class="plan-body">
+        <h2 id="plan-title"></h2>
+        <dl id="plan-items"></dl>
+        <p id="plan-tip"></p>
+        <label for="plan-note"></label><textarea rows="2" autocomplete="off" id="plan-note" maxlength="160"></textarea>
+        <div class="plan-actions"><button type="button" id="plan-save"></button><button type="button" id="plan-share"></button></div>
+        <p class="plan-fine" id="plan-private"></p>
+        <p id="plan-feedback" role="status"></p>
+        <details id="plan-help">
+          <summary></summary>
+          <p id="plan-offer"></p>
+          <a href="https://metaver.vip/services" id="plan-services" target="_blank" rel="noopener noreferrer" hreflang="zh-CN"></a>
+          <p id="plan-instructions"></p>
+          <button type="button" id="plan-id"></button><p id="plan-id-state" role="status"></p>
+          <form id="plan-brief" autocomplete="off" novalidate>
+            <label for="plan-goal"></label><textarea rows="2" id="plan-goal" maxlength="120" required></textarea>
+            <label for="plan-block"></label><textarea rows="2" id="plan-block" maxlength="160" required></textarea>
+            <label for="plan-when"></label><select id="plan-when"><option></option><option></option><option></option></select>
+            <p class="plan-fine" id="plan-disclose"></p>
+            <button type="submit" id="plan-prepare"></button>
+          </form>
+          <p id="plan-answer" role="status"></p>
+        </details>
+        <div class="plan-end"><button type="button" id="plan-back"></button></div>
+      </div>`;
+    document.body.append(plan);
+    if(steps){
+      steps.addEventListener('click',()=>plan.close());
+      $('.plan-end').append(steps);
+    }
+    const txt=(sel,value)=>{$(sel).textContent=value};
+    const content=$('#plan-items'), note=$('#plan-note'), help=$('#plan-help');
+    const messages=$('#plan-feedback'), response=$('#plan-answer');
+    const notes=new Map();
+    const key=()=>html.lang+'-'+selected;
+    const brand=()=>t(topic.brand,topic.brand.split(' / ').at(-1));
+    const service=()=>languageText(topic.service);
+    const exerciseName=()=>languageText(topic.heading);
+    const purpose=()=>languageText(topic.purpose);
+    const shareUrl=()=>{
+      const u=new URL($('link[rel=canonical]').href);
+      u.search='';
+      u.hash='main';
+      u.searchParams.set('lang',t('zh','en'));
+      if(examples.length)u.searchParams.set('example',String(selected+1));
+      u.searchParams.set('via','practice');
+      return u.href;
+    };
+    function add(label,value) {
+      const dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=label.trim();
+      dd.textContent=value.trim();
+      content.append(dt,dd);
+    }
+    function populate(){
+      content.replaceChildren();
+      const result=desk.querySelector('[data-result]:not([hidden])');
+      const read=sel=>result.querySelector(sel).innerText;
+      const choice=()=>examples[selected].innerText;
+      add(t('原句 · 虚构案例','Fictional source'),$('.desk .original').innerText);
+      add(choice(),read('.rewrite'));
+      add(t('核查结论','Finding'),result.querySelector(t('details p .cn','details p .en')).textContent);
+    }
+    function activate(){
+      if(changed||note.value.trim())mark('activated');
+    }
+    note.addEventListener('input',()=>{
+      notes.set(key(),note.value);
+      messages.textContent='';
+      activate();
+    });
+    take.addEventListener('click',()=>{
+      const bad=desk.querySelector('input[aria-invalid="true"], textarea[aria-invalid="true"]');
+      if(bad){
+        bad.focus();
+        bad.scrollIntoView({block:'center'});
+        return;
+      }
+      const start=performance.now();
+      populate();
+      note.value=notes.get(key())||'';
+      messages.textContent='';
+      response.textContent='';
+      txt('#plan-id-state','');
+      help.open=false;
+      plan.showModal();
+      plan.scrollTop=0;
+      mark('result_open');
+      activate();
+      performance.clearMeasures('plan:open');
+      performance.measure('plan:open',{start});
+    });
+    plan.addEventListener('close',()=>take.focus({preventScroll:true}));
+    for(const btn of $$('#plan-close,#plan-back'))btn.addEventListener('click',()=>plan.close());
+    $('#plan-save').addEventListener('click',()=>{
+      const body=[brand()+'  /  '+exerciseName(),...Array.from(content.children,x=>(x.tagName==='DT'?'\n':'')+x.textContent),
+        '\n'+$('#plan-tip').innerText,'\n'+languageText(topic.prompt),note.value.trim()||'________________',
+        '\n'+t('公开示例','Public example')+' · Andy',shareUrl()].join('\n');
+      try {
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(new Blob(['\uFEFF',body],{type:'text/plain;charset=utf-8'}));
+        link.download=topic.slug+'-'+t('zh','en')+'.txt';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        messages.textContent=t('已请求下载，请查看浏览器的下载列表。','Download requested. Check your downloads.');
+        messages.scrollIntoView({block:'nearest'});
+        mark('export_requested');
+      } catch {
+        messages.textContent=t('此浏览器无法下载，改为复制文本。','Download unavailable. Copy the text instead.');
+        copy(body,messages.textContent);
+      }
+    });
+    async function copyForPlan(value,label,where,eventName){
+      where.textContent='';
+      if(await copy(value,label)){
+        where.textContent=label;
+        mark(eventName);
+        where.scrollIntoView({block:'nearest'});
+      }else where.textContent=t('无法自动复制。请在弹窗中手动复制。','Copy manually in the text window.');
+    }
+    $('#plan-share').addEventListener('click',()=>copyForPlan(shareUrl(),t('已复制公开示例链接，可发给朋友试做。','Example link copied. A friend can try it from scratch.'),messages,'example_copied'));
+    $('#plan-id').addEventListener('click',()=>copyForPlan('AIPMAndy',t('已复制微信号。可先在微信中搜索，再回来准备咨询内容。','WeChat ID copied. Find Andy on WeChat, then come back to draft your message.'),$('#plan-id-state'),'contact_copied'));
+    help.addEventListener('toggle',()=>{
+      if(help.open){mark('offer_view');help.scrollIntoView({block:'nearest'})}
+    });
+    const brief=$('#plan-brief'), goal=$('#plan-goal'), block=$('#plan-block'), when=$('#plan-when');
+    function resetError(){
+      for(const field of [goal,block]){
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
+      response.textContent='';
+    }
+    brief.addEventListener('input',resetError);
+    brief.addEventListener('submit',event=>{
+      event.preventDefault();
+      resetError();
+      txt('#plan-id-state','');
+      const bad=[goal,block].find(field=>Array.from(field.value.trim()).length<4);
+      if(bad){
+        bad.setAttribute('aria-invalid','true');
+        bad.setAttribute('aria-describedby','plan-answer');
+        response.textContent=bad===goal?t('请具体写下目标，至少 4 个字。','Describe your goal in at least four characters.'):t('请具体写下困难，至少 4 个字。','Describe the obstacle in at least four characters.');
+        bad.before(response);
+        bad.focus();
+        return;
+      }
+      brief.after(response);
+      const draft=[t('Andy，你好，我想了解','Hi Andy, I am interested in ')+service(),
+        brand()+' · '+purpose(),t('我的目标','My goal')+' — '+goal.value.trim(),
+        t('目前的困难','My obstacle')+' — '+block.value.trim(),t('希望开始','Preferred start')+' — '+when.value,
+        t('请帮我确认是否合适、交付范围和报价。','Could you confirm fit, scope and pricing?'),
+        'FreeKit / '+topic.slug+' / '+origin].join('\n');
+      mark('brief_prepared');
+      copyForPlan(draft,t('已复制，尚未发送。请自行粘贴给微信 AIPMAndy。','Copied, not sent. Paste it into WeChat for AIPMAndy.'),response,'brief_copied');
+    });
+    const metadata=$$('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"],meta[property="og:title"],meta[name="twitter:title"],meta[property="og:locale"],meta[property="og:locale:alternate"]').map(m=>[m,m.content]);
+    return ()=>{
+      for(const [m,original] of metadata){
+        const property=m.name||m.getAttribute('property');
+        m.content=t(original,property.endsWith('title')?document.title:property.endsWith('alternate')?'zh_CN':property.endsWith('locale')?'en_US':topic.description);
+      }
+      take.textContent=exerciseName();
+      arrival.textContent=t('这是公开示例。试着改一处，再保存你自己的版本。','This is a public example. Change one thing and save your own version.');
+      txt('.plan-top span',brand()+'  /  '+t('练习成果','Practice'));
+      $('#plan-close').setAttribute('aria-label',t('关闭并返回练习','Close and return to the exercise'));
+      txt('#plan-title',exerciseName());
+      txt('#plan-tip',languageText(topic.tip));
+      txt('label[for="plan-note"]',languageText(topic.prompt)+t('（选填）',' (optional)'));
+      note.placeholder=languageText(topic.hint);
+      txt('#plan-save',t('下载文本','Download text'));
+      txt('#plan-share',t('复制示例链接','Copy example link'));
+      txt('#plan-private',t('下载含你的练习内容。链接只打开公开示例，不含输入或进度。','The file includes your work. The link shares only the public example, without your entries or progress.'));
+      txt('#plan-help summary',t('需要一起复盘？了解付费陪跑','Want feedback? Explore paid coaching'));
+      txt('#plan-offer',t('想'+purpose()+'？可向 Andy 了解'+service()+'的方案、执行和复盘。具体范围、周期和费用需双方确认。',purpose()+' with Andy. Ask about '+service().toLowerCase()+', including a plan, guided practice and review. Confirm scope, timing and price first.'));
+      txt('#plan-services',t('查看 Andy 的服务说明 ↗','Andy’s services (Chinese) ↗'));
+      txt('#plan-instructions',t('先在微信找到 Andy，再复制下面的咨询草稿自行发送。','Find Andy on WeChat first. Then copy and send the draft yourself.'));
+      txt('#plan-id',t('复制微信号 AIPMAndy','Copy WeChat ID AIPMAndy'));
+      txt('label[for="plan-goal"]',t('你想达成什么？','What do you want to achieve?'));
+      goal.placeholder=purpose();
+      txt('label[for="plan-block"]',t('现在卡在哪里？','What is holding you back?'));
+      txt('label[for="plan-when"]',t('希望什么时候开始？','When would you like to start?'));
+      $$('#plan-when option').forEach((option,i)=>{option.textContent=t(['两周内','一个月内','时间待定'][i],['Within two weeks','Within a month','Flexible'][i])});
+      txt('#plan-disclose',t('请勿填写个人或客户隐私。草稿包含这三项、练习主题和来源类别，不含练习私稿。网页不会代发消息。','Leave out personal and client details. The draft includes these fields, the topic and source category. Your exercise stays private. Nothing is sent automatically.'));
+      txt('#plan-prepare',t('复制咨询草稿','Copy inquiry draft'));
+      txt('#plan-back',t('返回修改','Edit exercise'));
+    };
+  })();
   localize();
   showLinkedChapter();
 })();

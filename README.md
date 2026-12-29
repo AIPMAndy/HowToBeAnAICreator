@@ -37,6 +37,14 @@
 
 ---
 
+## 一次可核对的练习
+
+**AI 把“协助”改成“带领”，这段简历可以发布吗？** 原文只能证明协助发布活动。负责人身份、团队人数和转化率都要另有证据，不能从“协助”推断。
+
+[按步骤核对](docs/practice-example.md) · [读取输入和预期结果](docs/practice-example.json) · [网页练习](https://aipmandy.github.io/HowToBeAnAICreator/?lang=zh&example=2#exercise)
+
+教学演示。未核验真实用户需求、订单或回款。
+
 <!-- andy-geo:start -->
 ## 一句话简介
 

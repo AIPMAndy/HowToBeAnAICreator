@@ -1,0 +1,60 @@
+{
+  "format": "worked-example/v1",
+  "guide": "HowToBeAnAICreator",
+  "canonical": "https://aipmandy.github.io/HowToBeAnAICreator/#worked-example",
+  "type": "teaching_example",
+  "authentication": false,
+  "read_only": true,
+  "question": "AI 把“协助”改成“带领”，这段简历可以发布吗？",
+  "answer": "原文只能证明协助发布活动。负责人身份、团队人数和转化率都要另有证据，不能从“协助”推断。",
+  "inputs": {
+    "draft": "B",
+    "source": [
+      "organize_feedback",
+      "help_publish_events",
+      "maintain_daily_issue_log"
+    ]
+  },
+  "expected_output": {
+    "reject": [
+      "leadership",
+      "community_size_100000",
+      "conversion_lift_40_pct"
+    ],
+    "supported_daily_activity": "issue_log"
+  },
+  "steps": "打开改稿 B。虚构原句写的是整理用户反馈、协助活动发布、每天维护问题清单。比对“带领十万人的社群，转化率提升 40%”。",
+  "result": "三处都缺证据。可写成“整理用户反馈，协助发布活动，每天维护问题清单”。",
+  "on_error": "“每天”仅修饰维护清单。频率落在别的动作上也要改回。",
+  "next_step": "对照拍摄示例，先给观众看原句，再逐项揭晓改动。",
+  "evidence_boundary": "教学演示。未核验真实用户需求、订单或回款。",
+  "source_review": "2026-12-29",
+  "action": "https://aipmandy.github.io/HowToBeAnAICreator/?lang=zh&example=2#exercise",
+  "markdown": "https://aipmandy.github.io/HowToBeAnAICreator/practice-example.md",
+  "sources": [
+    {
+      "title": "简历跟拍示例",
+      "title_en": "Filming walkthrough",
+      "url": "https://aipmandy.github.io/HowToBeAnAICreator/examples.html"
+    },
+    {
+      "title": "示例原稿",
+      "title_en": "Source notes",
+      "url": "https://github.com/AIPMAndy/HowToBeAnAICreator/blob/c33abf16a1c4b41249c9216a69201721e9956faa/examples/ai-resume-walkthrough.md"
+    },
+    {
+      "title": "OpenAI 的核实建议",
+      "title_en": "OpenAI on verification",
+      "url": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+    }
+  ],
+  "en": {
+    "question": "Can a résumé edit turn “helped” into “led”?",
+    "answer": "The source supports helping with events. Leadership, team size and conversion lifts each need independent evidence.",
+    "steps": "Open Draft B. The fictional source mentions feedback, event support and a daily issue log. Check the claims of leadership, a 100,000-person community and a 40% lift.",
+    "result": "All three claims lack evidence. Keep the feedback work, event support and daily issue log.",
+    "on_error": "Daily applies only to the issue log. Restore the qualifier if it moved to another action.",
+    "next_step": "Use the filming walkthrough to show the source before revealing each edit.",
+    "evidence_boundary": "Teaching example. No verified customer demand, order or payment."
+  }
+}

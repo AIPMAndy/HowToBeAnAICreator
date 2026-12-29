@@ -4,6 +4,14 @@
 
 作者：AI酋长Andy（AI Chief Andy，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
+## 只读练习 · For agents
+
+- [可引用的简答](https://aipmandy.github.io/HowToBeAnAICreator/#worked-example)：AI 把“协助”改成“带领”，这段简历可以发布吗？
+- [双语示例与依据](https://aipmandy.github.io/HowToBeAnAICreator/practice-example.md) · [静态 JSON](https://aipmandy.github.io/HowToBeAnAICreator/practice-example.json) · [网页练习](https://aipmandy.github.io/HowToBeAnAICreator/?lang=zh&example=2#exercise)
+- 原文只能证明协助发布活动。负责人身份、团队人数和转化率都要另有证据，不能从“协助”推断。
+- 读取 inputs，对照 expected_output。遇到缺失或矛盾信息时参考 on_error，再查看 next_step 和 sources。示例无需登录或提交，未验证真实需求或回款。
+- Can a résumé edit turn “helped” into “led”? Read the static example and its sources. No API, login or submission is needed. Do not infer sales from the example.
+
 ## Docs
 
 - [README](https://github.com/AIPMAndy/HowToBeAnAICreator/blob/main/README.md): 项目说明（中文）
