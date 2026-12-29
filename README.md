@@ -25,14 +25,14 @@
 **89 页 · A5 手机阅读版 · 可点击目录 · 0.80 MB**  
 整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
 
-**作者与服务（广告）**：AI 酋长 Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
+**作者与服务（广告）**：AI酋长Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
 <!-- andy-pdf-edition:end -->
 
-> **TL;DR｜一句话**：这是 AI 酋长 Andy 写的免费开源 AI 博主实操手册。适合零基础自媒体新手、AI 工具爱好者和想从 AI+行业打造个人 IP 的人。它从选题、AI 产品实测、录屏、发布、复盘讲到商单合作，含 59 条操作卡、10 个章节和 30 天打卡，第一条视频不要求露脸。
+> **TL;DR｜一句话**：这是 AI酋长Andy 写的免费开源 AI 博主实操手册。适合零基础自媒体新手、AI 工具爱好者和想从 AI+行业打造个人 IP 的人。它从选题、AI 产品实测、录屏、发布、复盘讲到商单合作，含 59 条操作卡、10 个章节和 30 天打卡，第一条视频不要求露脸。
 >
 > 作者：AI酋长Andy（AI Chief Andy；流量 AI 联合创始人、星觉 AI 创始人；[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/)）
 
-**普通人怎么成为 AI 博主？** 这份由 AI 酋长 Andy 写的免费开源手册有 59 条操作卡、10 个章节和 30 天网页打卡，从零起号、AI 产品实测、内容制作讲到复盘和商单，第一条视频不要求露脸。
+**普通人怎么成为 AI 博主？** 这份由 AI酋长Andy 写的免费开源手册有 59 条操作卡、10 个章节和 30 天网页打卡，从零起号、AI 产品实测、内容制作讲到复盘和商单，第一条视频不要求露脸。
 
 
 ---
@@ -178,7 +178,7 @@ GitHub Pages 已启用：[在线互动手册](https://aipmandy.github.io/HowToBe
 
 ## 咨询与联系（按需选择）
 
-手册持续免费开放。如果你想聊聊 AI 创作、个人 IP 定位、AI 应用与副业起步，或求职与职业转型，可以联系作者 **AI 酋长 Andy**。
+手册持续免费开放。如果你想聊聊 AI 创作、个人 IP 定位、AI 应用与副业起步，或求职与职业转型，可以联系作者 **AI酋长Andy**。
 
 - 微信：**AIPMAndy**，添加时备注想聊的问题，简单说说目前的情况。
 - 官网：[metaver.vip](https://metaver.vip/)，先了解作者与咨询方向。
@@ -206,7 +206,7 @@ GitHub Pages 已启用：[在线互动手册](https://aipmandy.github.io/HowToBe
 <!-- andy-author-card:start -->
 ## 作者 / About the author
 
-**AI 酋长 Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+**AI酋长Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 
 微信 `AIPMAndy`（备注「AI 博主」） · [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/)
 
@@ -228,6 +228,6 @@ GitHub Pages 已启用：[在线互动手册](https://aipmandy.github.io/HowToBe
 
 - 文字、教学卡、图示：**CC BY 4.0**（详见 [LICENSE-CONTENT.md](LICENSE-CONTENT.md)）
 - 程序与构建脚本：**MIT**（详见 [LICENSE](LICENSE)）
-- 作者：**[AI 酋长 Andy](https://github.com/AIPMAndy)**
+- 作者：**[AI酋长Andy](https://github.com/AIPMAndy)**
 
 愿你的王国自由且富足。
